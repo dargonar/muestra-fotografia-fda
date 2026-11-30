@@ -484,7 +484,7 @@ background-image: url(assets/bg.png);
 }
 
 .fotolibro-link {
-  display: inline-block;
+  display: table;   /* un link debajo del otro */
   margin-top: 12px;
   padding: 6px 0;
   background: none;
