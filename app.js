@@ -493,16 +493,19 @@
       projectContent.appendChild(sec);
     }
 
-    // Sección: Fotolibro (solo si tiene link)
+    // Sección: Fotolibro (solo si tiene link(s))
     if (p.fotolibro) {
       const sec = document.createElement('div');
       sec.className = 'project-section';
       sec.innerHTML = '<h2>Fotolibro</h2>';
-      const link = document.createElement('a');
-      link.className = 'fotolibro-link';
-      link.href = p.fotolibro;
-      link.innerHTML = '<svg class="pdf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h1.5a1.5 1.5 0 0 1 0 3H9v-3zm0 3v3"/><path d="M14.5 13v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-1z"/></svg><span>descargar fotolibro</span>';
-      sec.appendChild(link);
+      const items = Array.isArray(p.fotolibro) ? p.fotolibro : [{label: 'fotolibro', url: p.fotolibro}];
+      items.forEach(item => {
+        const link = document.createElement('a');
+        link.className = 'fotolibro-link';
+        link.href = item.url;
+        link.innerHTML = '<svg class="pdf-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h1.5a1.5 1.5 0 0 1 0 3H9v-3zm0 3v3"/><path d="M14.5 13v6h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-1z"/></svg><span>descargar ' + (item.label || 'fotolibro') + '</span>';
+        sec.appendChild(link);
+      });
       projectContent.appendChild(sec);
     }
   }
